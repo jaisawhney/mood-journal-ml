@@ -11,7 +11,7 @@ from ml.inference import (
     segment_sentences,
 )
 
-MODEL_PATH = "artifacts/experiments/journaling_model/v1"
+MODEL_PATH = "artifacts/experiments/journaling_model/v2"
 
 
 @pytest.fixture(scope="module")

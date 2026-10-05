@@ -1,8 +1,7 @@
 # Mood Journal
+Offline-first Progressive Web App (PWA) for multi-label emotion classification and journaling. Emotion classification is powered by a fine-tuned SetFit model using BGE-small embeddings, with inference running entirely client-side via ONNX Runtime Web and Transformers.js
 
-Offline-first Progressive Web App (PWA) for multi-label emotion classification and journaling. Emotion classification is powered by a fine-tuned SetFit model using MiniLM embeddings, with inference running entirely client-side via ONNX Runtime Web and Transformers.js
-
-FastAPI serves the web application and model assets; all inference is executed locally in the browser.
+Nginx serves the static build and model assets; FastAPI exists for local development. All inference is executed locally in the browser.
 
 ![Home page](images/home.png)
 
@@ -14,7 +13,7 @@ FastAPI serves the web application and model assets; all inference is executed l
 	- Pre-caches the ONNX model and tokenizer assets required for offline inference
 	- After first load, all features (including ML) work fully offline (offline-first caching strategy)
 - Multi-label emotion classification
-	- Fine-tuned SetFit (MiniLM) classifier predicts multiple emotions from a single journal entry
+	- Fine-tuned SetFit (BGE-small) classifier predicts multiple emotions from a single journal entry
 	- SetFit was selected because it provides strong performance on limited labeled datasets
 
 ## Tech Stack
@@ -31,7 +30,7 @@ FastAPI serves the web application and model assets; all inference is executed l
 
 ```text
 ├── apps/
-│   ├── api/            # FastAPI backend
+│   ├── api/            # Dev FastAPI backend
 │   └── web/            # React/Vite frontend
 ├── docker/             # Container configuration
 ├── images/             # README assets
@@ -39,8 +38,8 @@ FastAPI serves the web application and model assets; all inference is executed l
 │   ├── config.py       # Typed config loader
 │   ├── config.yaml     # Project configuration
 │   ├── data.py         # Dataset loading
-│   ├── datasets/       # Train/validation/test datasets
-│   ├── export.py       # ONNX export pipeline
+│   ├── data/           # Train/validation/test datasets
+│   ├── onnx.py         # ONNX export pipeline
 │   ├── inference.py    # Document-level inference
 │   ├── evaluate.py     # Model benchmarking
 │   ├── trainer.py      # SetFit training
@@ -55,10 +54,10 @@ FastAPI serves the web application and model assets; all inference is executed l
 
 | Metric | Score |
 |--------|------:|
-| Macro F1 | 0.417 |
-| Micro F1 | 0.548 |
-| Macro ROC AUC | 0.804 |
-| Hamming Loss | 0.176 |
+| Macro F1 | 0.436 |
+| Micro F1 | 0.554 |
+| Macro ROC AUC | 0.795 |
+| Hamming Loss | 0.172 |
 
 The dataset is highly imbalanced across emotion labels. Despite class rebalancing and hyperparameter optimization, minority classes remain the main source of prediction error. 
 

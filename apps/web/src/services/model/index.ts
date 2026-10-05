@@ -4,7 +4,7 @@ import type { Calibration, RawEmotionResult } from "../../types/types";
 env.allowLocalModels = true;
 env.allowRemoteModels = false;
 
-const API_PATH = "/api/models/journaling_model/v1/";
+const API_PATH = "/api/models/journaling_model/v2/";
 const TAU = 1.0;
 
 function segmentSentences(text: string): string[] {

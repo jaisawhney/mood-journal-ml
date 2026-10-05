@@ -18,10 +18,12 @@ def test_health_check():
 
 
 def test_models_static_serving():
-    response = client.get("/api/models/")
-    assert response.status_code in (200, 404)
+    response = client.get("/api/models/non-existent-file.json")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Not Found"}
 
 
 def test_spa_fallback():
     response = client.get("/random/path")
-    assert response.status_code in (200, 404)
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]

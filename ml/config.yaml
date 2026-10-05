@@ -7,8 +7,8 @@ dataset:
   test: data/test.csv
 
 model:
-  base: sentence-transformers/all-MiniLM-L12-v2
-  version: v1
+  base: BAAI/bge-small-en-v1.5
+  version: v2
   labels:
     - angry
     - anxious
@@ -25,7 +25,7 @@ model:
     - surprised
 
 training:
-  output_dir: artifacts/experiments/journaling_model/v1
+  output_dir: artifacts/experiments/journaling_model/v2
 
   batch_size:
     embedding: 16
@@ -40,16 +40,16 @@ training:
   l2_weight: 3.3482142116517545e-4
 
   sampling_strategy: oversampling
-  #num_iterations: 10
+
   max_length: 128
 
 inference:
   tau: 1.0
 
 export:
-  output_dir: artifacts/models/journaling_model/v1
+  output_dir: artifacts/models/journaling_model/v2
   opset: 18
 
 evaluation:
-  threshold_file: artifacts/experiments/journaling_model/v1/thresholds.json
-  temperature_file: artifacts/experiments/journaling_model/v1/temperatures.json
+  threshold_file: artifacts/experiments/journaling_model/v2/thresholds.json
+  temperature_file: artifacts/experiments/journaling_model/v2/temperatures.json

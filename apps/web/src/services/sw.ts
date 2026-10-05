@@ -54,12 +54,12 @@ self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(EMOTION_MODEL_CACHE).then(cache =>
             cache.addAll([
-                "/api/models/journaling_model/v1/onnx/model_quantized.onnx",
-                "/api/models/journaling_model/v1/tokenizer.json",
-                "/api/models/journaling_model/v1/tokenizer_config.json",
-                "/api/models/journaling_model/v1/special_tokens_map.json",
-                "/api/models/journaling_model/v1/config.json",
-                "/api/models/journaling_model/v1/ort_config.json",
+                "/api/models/journaling_model/v2/onnx/model_quantized.onnx",
+                "/api/models/journaling_model/v2/tokenizer.json",
+                "/api/models/journaling_model/v2/tokenizer_config.json",
+                "/api/models/journaling_model/v2/special_tokens_map.json",
+                "/api/models/journaling_model/v2/config.json",
+                "/api/models/journaling_model/v2/ort_config.json",
             ])
         ).catch((error) => {
             console.error("Failed to cache model files during activation:", error);
